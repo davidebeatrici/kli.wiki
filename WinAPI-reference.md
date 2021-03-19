@@ -37,7 +37,9 @@ Makes the layout available permanently (i.e. automatically loaded at boot/login)
 
 As a result, the layout also appears in `Settings` -> `Time & language` -> `Language` -> `<language>`.
 
-Please note that this function does not load the layout, thus it doesn't appear in the language bar until you call [LoadKeyboardLayout()](#loadkeyboardlayout).
+Please note that this function does not load the layout, thus it doesn't appear in the language bar until:
+- You call [LoadKeyboardLayout()](#loadkeyboardlayout).
+- Windows loads it automatically.
 
 ## Remarks
 
