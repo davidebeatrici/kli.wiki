@@ -1,3 +1,5 @@
+The configuration file must be called `kli.ini` and reside in the working directory.
+
 # [install]
 
 ## language_id
