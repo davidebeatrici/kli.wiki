@@ -44,3 +44,57 @@ Please note that this function does not load the layout, thus it doesn't appear 
 ## Remarks
 
 Has to be imported manually.
+
+# InstallInputLayout()
+
+## Signature
+
+```c
+WINAPI BOOL InstallInputLayout(LCID Language, DWORD KLID, BOOL Load, PVOID Unused, BOOL DefaultUser, BOOL Unknown);
+```
+
+## Parameters
+
+**Language**: The language the layout should be installed for. Example: `0x0409`
+
+**KLID**: The input locale identifier. Example: `0xa0000409`
+
+**Load**: Load the layout once installed.
+
+**DefaultUser**: Alter `HKEY_USERS\.DEFAULT\Keyboard Layout` instead of `HKEY_CURRENT_USER\Keyboard Layout`.
+
+**Unknown**: MSKLC sets it to `FALSE`. The value is passed to `UpdateDefaultHotKey()`, which seems to use it to decide how the hotkey to toggle the layout is set.
+
+## Purpose
+
+[InstallLayoutOrTip()](#installlayoutortip) + [LoadKeyboardLayout()](#loadkeyboardlayout)
+
+## Remarks
+
+- MSI packages built by MSKLC use it as fallback for [InstallLayoutOrTip()](#installlayoutortip).
+- Has to be imported manually from `input.dll`, ordinal 102.
+
+# UnInstallInputLayout()
+
+## Signature
+
+```c
+WINAPI BOOL UnInstallInputLayout(LCID Language, DWORD KLID, BOOL DefaultUser);
+```
+
+## Parameters
+
+**Language**: The language the layout should be uninstalled for. Example: `0x0409`
+
+**KLID**: The input locale identifier. Example: `0xa0000409`
+
+**DefaultUser**: Alter `HKEY_USERS\.DEFAULT\Keyboard Layout` instead of `HKEY_CURRENT_USER\Keyboard Layout`.
+
+## Purpose
+
+[InstallLayoutOrTip()](#installlayoutortip) + [UnloadKeyboardLayout()](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-unloadkeyboardlayout)
+
+## Remarks
+
+- MSI packages built by MSKLC use it as fallback for [InstallLayoutOrTip()](#installlayoutortip).
+- Has to be imported manually from `input.dll`, ordinal 103.
