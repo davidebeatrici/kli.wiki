@@ -33,17 +33,15 @@ https://docs.microsoft.com/en-us/windows/win32/tsf/installlayoutortip
 
 ## Purpose
 
-Makes the layout available permanently (i.e. automatically loaded at boot/login).
-
-As a result, the layout also appears in `Settings` -> `Time & language` -> `Language` -> `<language>`.
-
-Please note that this function does not load the layout, thus it doesn't appear in the language bar until:
-- You call [LoadKeyboardLayout()](#loadkeyboardlayout).
-- Windows loads it automatically.
+- Loads the layout, making it appear in the language bar.
+- Makes the layout available permanently (i.e. automatically loaded at boot/login).  
+  As a result, the layout also appears in `Settings` -> `Time & language` -> `Language` -> `<language>`.
 
 ## Remarks
 
-Has to be imported manually.
+- Has to be imported manually.
+- Ignores the return value of [LoadKeyboardLayout()](#loadkeyboardlayout).  
+  As a result, the function returns `TRUE` even if the layout is not loaded.
 
 # InstallInputLayout()
 
@@ -67,12 +65,11 @@ WINAPI BOOL InstallInputLayout(LCID Language, DWORD KLID, BOOL Load, PVOID Unuse
 
 ## Purpose
 
-[InstallLayoutOrTip()](#installlayoutortip) + [LoadKeyboardLayout()](#loadkeyboardlayout)
+MSI packages built by MSKLC use it as fallback for [InstallLayoutOrTip()](#installlayoutortip), to support Windows versions older than Vista.
 
 ## Remarks
 
-- MSI packages built by MSKLC use it as fallback for [InstallLayoutOrTip()](#installlayoutortip).
-- Has to be imported manually from `input.dll`, ordinal 102.
+Has to be imported manually from `input.dll`, ordinal 102.
 
 # UnInstallInputLayout()
 
@@ -92,9 +89,8 @@ WINAPI BOOL UnInstallInputLayout(LCID Language, DWORD KLID, BOOL DefaultUser);
 
 ## Purpose
 
-[InstallLayoutOrTip()](#installlayoutortip) + [UnloadKeyboardLayout()](https://docs.microsoft.com/en-us/windows/win32/api/winuser/nf-winuser-unloadkeyboardlayout)
+MSI packages built by MSKLC use it as fallback for [InstallLayoutOrTip()](#installlayoutortip), to support Windows versions older than Vista.
 
 ## Remarks
 
-- MSI packages built by MSKLC use it as fallback for [InstallLayoutOrTip()](#installlayoutortip).
-- Has to be imported manually from `input.dll`, ordinal 103.
+Has to be imported manually from `input.dll`, ordinal 103.
