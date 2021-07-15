@@ -19,12 +19,6 @@ Please note that:
    - Restart Windows.
 3. The layout is not loaded automatically on next boot/login, you have to call [InstallLayoutOrTip()](#installlayoutortip) to achieve that behavior.
 
-## Remarks
-
-Undocumented return value: 0 in case of failure.
-
-Ongoing investigation: https://github.com/MicrosoftDocs/sdk-api/pull/711
-
 # InstallLayoutOrTip()
 
 ## Official documentation
